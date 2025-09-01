@@ -5,15 +5,10 @@ import { PokemonCard } from './pokemon-card';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import type { Pokemon } from '@/lib/pokemon';
-import { getNewRoundData } from '@/lib/pokemon';
 import { observeCardSelection } from '@/ai/flows/match-activation-tool';
 import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
-
-async function startNewRound(): Promise<{ correctPokemonName: string; options: Pokemon[] }> {
-  "use server";
-  return getNewRoundData();
-}
+import { startNewRound } from '@/app/actions';
 
 type GameBoardProps = {
   initialName: string;
