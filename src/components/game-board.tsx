@@ -5,7 +5,6 @@ import { PokemonCard } from './pokemon-card';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import type { Pokemon } from '@/lib/pokemon';
-import { observeCardSelection } from '@/ai/flows/match-activation-tool';
 import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
 import { startNewRound } from '@/app/actions';
@@ -25,19 +24,12 @@ export function GameBoard({ initialName, initialOptions }: GameBoardProps) {
   const [isMatchButtonActive, setIsMatchButtonActive] = useState(false);
   const [isPending, startTransition] = useTransition();
 
-  const handleCardSelect = async (pokemonId: number) => {
+  const handleCardSelect = (pokemonId: number) => {
     if (isRevealed) return;
 
     setSelectedCardId(pokemonId);
     setMatchResult(null);
-    try {
-      const { activateMatchButton } = await observeCardSelection({ isCardSelected: true });
-      setIsMatchButtonActive(activateMatchButton);
-    } catch (error) {
-      console.error("AI flow error:", error);
-      // Fallback in case AI fails
-      setIsMatchButtonActive(true);
-    }
+    setIsMatchButtonActive(true);
   };
 
   const handleMatch = () => {
